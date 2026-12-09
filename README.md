@@ -1,9 +1,7 @@
 ### Hi there 👋
 
+![Activity Graph](https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=dkhonker&theme=lucent)
 
-<p align="center">
-  <img src="./assets/contributions.svg" alt="contributions" />
-</p>
 
 <p align="center">
   <img width="48%" src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=dkhonker&amp;theme=vue" alt="Repos per language" />
