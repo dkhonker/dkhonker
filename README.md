@@ -1,6 +1,7 @@
 ### Hi there 👋
 
-![Activity Graph](https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=dkhonker&theme=lucent)
+#<img src="chart-daily.svg" width="100%"/>
+
 
 
 <p align="center">
