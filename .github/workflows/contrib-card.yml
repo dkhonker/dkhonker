@@ -1,0 +1,38 @@
+name: Contribution card
+on:
+  schedule:
+    - cron: "17 3 * * *"     # UTC，每天一次
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/contrib-card.mjs", ".github/workflows/contrib-card.yml"]
+
+permissions:
+  contents: write
+concurrency:
+  group: contrib-card
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - name: Render SVG
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_USER: ${{ github.repository_owner }}
+          EXCLUDE_REPOS: "dkhonker/magpie"
+          TZ_NAME: Asia/Shanghai
+          OUT: assets/contributions.svg
+        run: node scripts/contrib-card.mjs
+      - name: Commit
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/contributions.svg
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "chore: refresh contribution card"
+          git push
