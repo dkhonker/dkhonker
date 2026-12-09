@@ -1,7 +1,9 @@
 ### Hi there 👋
 
 
-![](https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=dkhonker&theme=vue)
+<p align="center">
+  <img src="./assets/contributions.svg" alt="contributions" />
+</p>
 
 <p align="center">
   <img width="48%" src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=dkhonker&amp;theme=vue" alt="Repos per language" />
